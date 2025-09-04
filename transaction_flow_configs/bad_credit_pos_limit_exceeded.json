@@ -1,0 +1,43 @@
+{
+    "name": "CREDIT_POS_BAD_LIMIT_EXCEEDED",
+    "description": "Credit Card Transaction Failure Sequence Due To Credit Limit Exceeded/Low Credit Balance",
+    "common_fields": [
+      "merchant_name",
+      "merchant_ID",
+      "terminal_ID",
+      "acquirer_ID",
+      "amount",
+      "currency",
+      "card_PAN",
+      "issuer_BIN",
+      "card_network"
+    ],
+    "stages": [
+      {
+        "stage_name": "TRANSACTION_INITIATION",
+        "stage_order": 1,
+        "auth_level": "L1",
+        "required_fields": ["CVV", "expiry_date", "cardholder_name", "initiation_timestamp"]
+      },
+      {
+        "stage_name": "AUTHORIZATION_REQUEST",
+        "stage_order": 2,
+        "auth_level": "L2",
+        "required_fields": ["auth_request_ID", "CVV", "PIN_1", "attempt_1", "expiry_date", "cardholder_name"]
+      },
+      {
+        "stage_name": "ISSUER_VALIDATION",
+        "stage_order": 3,
+        "auth_level": "L3",
+        "required_fields": ["auth_request_ID", "CVV", "PIN_1", "attempt_1", "expiry_date", "cardholder_name", "fraud_score", "card_status", "available_balance", "PIN_result_1"]
+      },
+      {
+        "stage_name": "AUTHORIZATION_RESPONSE",
+        "stage_order": 4,
+        "auth_level": "L4",
+        "required_fields": ["auth_request_ID", "response_code", "response_message", "auth_res_timestamp"]
+      }
+    ],
+    "fixed_field_values" : {"card_status" : "ACTIVE", "PIN_result" : "SUCCESS", "response_code": "51", "response_message": "Transaction Failed"}
+  }
+  

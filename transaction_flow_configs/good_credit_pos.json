@@ -1,0 +1,73 @@
+{
+    "name": "CREDIT_POS_DMS",
+    "description": "Credit Card Transaction Success Sequence",
+    "common_fields": [
+      "merchant_name",
+      "merchant_ID",
+      "terminal_ID",
+      "acquirer_ID",
+      "amount",
+      "currency",
+      "card_PAN",
+      "issuer_BIN",
+      "card_network"
+    ],
+    "stages": [
+      {
+        "stage_name": "TRANSACTION_INITIATION",
+        "stage_order": 1,
+        "auth_level": "L1",
+        "required_fields": ["CVV", "expiry_date", "cardholder_name", "initiation_timestamp"]
+      },
+      {
+        "stage_name": "AUTHORIZATION_REQUEST",
+        "stage_order": 2,
+        "auth_level": "L2",
+        "required_fields": ["auth_request_ID", "CVV", "PIN_1", "attempt_1", "expiry_date", "cardholder_name"]
+      },
+      {
+        "stage_name": "ISSUER_VALIDATION",
+        "stage_order": 3,
+        "auth_level": "L3",
+        "required_fields": ["auth_request_ID", "CVV", "PIN_1", "attempt_1", "expiry_date", "cardholder_name", "fraud_score", "card_status", "available_balance", "PIN_result_1"]
+      },
+      {
+        "stage_name": "AUTHORIZATION_RESPONSE",
+        "stage_order": 4,
+        "auth_level": "L4",
+        "required_fields": ["auth_request_ID", "response_code", "response_message", "auth_res_timestamp"]
+      },
+      {
+        "stage_name": "MERCHANT_BATCHING",
+        "stage_order": 5,
+        "auth_level": "L5",
+        "required_fields": ["batch_ID", "batch_timestamp"]
+      },
+      {
+        "stage_name": "CLEARING_PROCESS",
+        "stage_order": 6,
+        "auth_level": "L5",
+        "required_fields": ["batch_ID", "interchange_fee", "network_fee", "clearing_date"]
+      },
+      {
+        "stage_name": "SETTLEMENT_NET_CALC",
+        "stage_order": 7,
+        "auth_level": "L5",
+        "required_fields": ["batch_ID", "gross_amount", "interchange_fee", "network_fee", "net_amount", "settlement_currency"]
+      },
+      {
+        "stage_name": "FUNDS_TRANSFER",
+        "stage_order": 8,
+        "auth_level": "L5",
+        "required_fields": ["batch_ID", "transfer_reference", "net_amount", "settlement_currency", "settlement_date"]
+      },
+      {
+        "stage_name": "MERCHANT_FUNDING",
+        "stage_order": 9,
+        "auth_level": "L5",
+        "required_fields": ["batch_ID", "merchant_PAN", "net_amount", "acquirer_fee", "funded_amount", "merchant_funding_timestamp"]
+      }
+    ],
+    "fixed_field_values" : {"card_status" : "ACTIVE", "PIN_result_1" : "SUCCESS", "response_code": "00", "response_message": "Transaction Successful"}
+  }
+  
